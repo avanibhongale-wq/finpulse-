@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinPulse — Indian Market Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Signature element: live ticker tape -->
+  <div class="tape-wrap">
+    <div class="tape" id="tape">
+      <span class="tape-loading">Loading market data…</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">FP</span>
+        <div class="brand-text">
+          <h1>FinPulse</h1>
+          <p>NSE market monitor · 20 tracked companies</p>
+        </div>
+      </div>
+      <div class="last-sync" id="lastSync">— </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="summary-row" id="summaryRow" aria-label="Market summary">
+      <!-- filled by app.js -->
+    </section>
+
+    <section class="panel" id="compare-panel">
+      <div class="panel-head">
+        <h2>Compare two stocks</h2>
+        <p>Pick any two tracked companies to overlay their price history.</p>
+      </div>
+
+      <div class="compare-controls">
+        <div class="select-group">
+          <label for="stockA">Stock A</label>
+          <select id="stockA"></select>
+        </div>
+        <span class="vs">vs</span>
+        <div class="select-group">
+          <label for="stockB">Stock B</label>
+          <select id="stockB"></select>
+        </div>
+      </div>
+
+      <div class="compare-cards" id="compareCards"></div>
+
+      <div class="chart-wrap">
+        <canvas id="compareChart" height="110"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>All tracked companies</h2>
+        <p>Sorted alphabetically by ticker. Data refreshes once daily.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="stockTable">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Company</th>
+              <th>Sector</th>
+              <th class="num">Price (₹)</th>
+              <th class="num">Change</th>
+              <th class="num">Mkt Cap (₹ Cr)</th>
+              <th class="num">P/E</th>
+              <th class="num">EPS</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody">
+            <tr><td colspan="8" class="loading-row">Loading stocks…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>FinPulse · Data via Twelve Data · Updated once daily by an automated sync job</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

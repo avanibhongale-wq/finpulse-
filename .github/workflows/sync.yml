@@ -1,0 +1,25 @@
+name: Daily stock data sync
+
+on:
+  schedule:
+    # Runs at 04:00 UTC = 9:30 AM IST, shortly after NSE opens
+    - cron: '0 4 * * 1-5'
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install
+
+      - name: Fetch and store latest market data
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+        run: npm run sync

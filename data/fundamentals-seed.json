@@ -1,0 +1,23 @@
+{
+  "_comment": "EPS (TTM, INR) and shares outstanding (in crores) change only when a company reports quarterly results — not every day. We keep them here as reference data instead of burning API credits on a fundamentals endpoint every sync. PE ratio and market cap are then CALCULATED live from the daily price, so they stay accurate between updates. IMPORTANT: the numbers below are approximate/illustrative — before you submit, replace them with real figures from screener.in, moneycontrol.com, or the company's latest quarterly filing. Update this file whenever a company reports new results (roughly every 3 months).",
+  "RELIANCE":   { "name": "Reliance Industries",     "sector": "Energy",       "eps": 100.0, "shares_cr": 1350 },
+  "TCS":        { "name": "Tata Consultancy Services","sector": "IT",          "eps": 134.0, "shares_cr": 365 },
+  "HDFCBANK":   { "name": "HDFC Bank",                "sector": "Banking",     "eps": 90.0,  "shares_cr": 760 },
+  "ICICIBANK":  { "name": "ICICI Bank",                "sector": "Banking",     "eps": 63.0,  "shares_cr": 700 },
+  "INFY":       { "name": "Infosys",                  "sector": "IT",          "eps": 65.0,  "shares_cr": 415 },
+  "HINDUNILVR": { "name": "Hindustan Unilever",        "sector": "FMCG",        "eps": 43.0,  "shares_cr": 235 },
+  "ITC":        { "name": "ITC Limited",               "sector": "FMCG",        "eps": 15.5,  "shares_cr": 1250 },
+  "SBIN":       { "name": "State Bank of India",       "sector": "Banking",     "eps": 85.0,  "shares_cr": 890 },
+  "BHARTIARTL": { "name": "Bharti Airtel",              "sector": "Telecom",     "eps": 40.0,  "shares_cr": 600 },
+  "KOTAKBANK":  { "name": "Kotak Mahindra Bank",       "sector": "Banking",     "eps": 75.0,  "shares_cr": 199 },
+  "LT":         { "name": "Larsen & Toubro",           "sector": "Infrastructure","eps": 90.0,"shares_cr": 140 },
+  "AXISBANK":   { "name": "Axis Bank",                  "sector": "Banking",     "eps": 88.0,  "shares_cr": 309 },
+  "BAJFINANCE": { "name": "Bajaj Finance",              "sector": "NBFC",        "eps": 245.0, "shares_cr": 62 },
+  "MARUTI":     { "name": "Maruti Suzuki",             "sector": "Automobile",  "eps": 450.0, "shares_cr": 30.2 },
+  "ASIANPAINT": { "name": "Asian Paints",               "sector": "Consumer Goods","eps": 40.0,"shares_cr": 95.9 },
+  "HCLTECH":    { "name": "HCL Technologies",           "sector": "IT",          "eps": 62.0,  "shares_cr": 271 },
+  "SUNPHARMA":  { "name": "Sun Pharmaceutical",        "sector": "Pharma",      "eps": 46.0,  "shares_cr": 239 },
+  "TITAN":      { "name": "Titan Company",              "sector": "Consumer Goods","eps": 40.0,"shares_cr": 88.8 },
+  "ULTRACEMCO": { "name": "UltraTech Cement",           "sector": "Cement",      "eps": 270.0, "shares_cr": 28.8 },
+  "WIPRO":      { "name": "Wipro",                      "sector": "IT",          "eps": 22.0,  "shares_cr": 408 }
+}
