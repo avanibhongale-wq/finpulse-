@@ -112,16 +112,11 @@ async function loadCompare() {
   const b = document.getElementById('stockB').value;
   if (!a || !b) return;
 
-  try {
-    const res = await fetch(`/api/compare?a=${a}&b=${b}`);
-    const data = await res.json();
+  const res = await fetch(`/api/compare?a=${a}&b=${b}`);
+  const data = await res.json();
 
-    renderCompareCards(data.stocks, a, b);
-    renderChart(data.history, a, b);
-  } catch (err) {
-    console.error('Failed to load comparison:', err);
-  }
-}
+  renderCompareCards(data.stocks, a, b);
+  renderChart(data.history, a, b);
 }
 
 function renderCompareCards(stocks, aTicker, bTicker) {
@@ -191,21 +186,11 @@ function renderChart(history, aTicker, bTicker) {
 
 async function init() {
   const stocks = await loadStocks();
+  await loadSummary();
+  if (stocks.length > 1) await loadCompare();
 
   document.getElementById('stockA').addEventListener('change', loadCompare);
   document.getElementById('stockB').addEventListener('change', loadCompare);
-
-  try {
-    await loadSummary();
-  } catch (err) {
-    console.error('Failed to load summary:', err);
-  }
-
-  try {
-    if (stocks.length > 1) await loadCompare();
-  } catch (err) {
-    console.error('Failed to load initial comparison:', err);
-  }
 }
 
 init();
